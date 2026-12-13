@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdfgears"
-version = "0.1.2"
+version = "0.2.0"
 authors = [
     { name = "aaronchh", email = "aaronhsu219@gmail.com" },
 ]
@@ -30,4 +30,4 @@ packages = ["pdfgears"]
 [project.scripts]
 pdfgears = "pdfgears.cli:main"
 pdfgears-info = "pdfgears.describe:main"
-rmbmk = "pdfgears.rmbmk:main"
+clrbmk = "pdfgears.clrbmk:main"

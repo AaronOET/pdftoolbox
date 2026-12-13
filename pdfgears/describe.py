@@ -7,7 +7,7 @@ import argparse
 from textwrap import dedent
 
 TOOL_DESCRIPTIONS = {
-    'rmbmk': """
+    'clrbmk': """
         Remove PDF bookmarks (outline entries) whose title consists only of
         Arabic numerals (e.g. "1", "2.", "10").
 
@@ -18,9 +18,9 @@ TOOL_DESCRIPTIONS = {
         input file is overwritten and a .bak backup is kept.
 
         Examples:
-            rmbmk input.pdf                    # Overwrite input.pdf, keep a .bak backup
-            rmbmk input.pdf -o output.pdf      # Write result to output.pdf
-            rmbmk *.pdf                         # Process every PDF matched by the shell glob
+            clrbmk input.pdf                    # Overwrite input.pdf, keep a .bak backup
+            clrbmk input.pdf -o output.pdf      # Write result to output.pdf
+            clrbmk *.pdf                         # Process every PDF matched by the shell glob
     """,
 }
 

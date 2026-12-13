@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-rmbmk - Remove numeric-only PDF bookmarks (outline entries)
+clrbmk - Remove numeric-only PDF bookmarks (outline entries)
 """
 
 import argparse
@@ -73,7 +73,7 @@ def remove_numeric_bookmarks(input_path, output_path=None):
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="rmbmk",
+        prog="clrbmk",
         description=(
             "Remove PDF bookmarks (outline entries) whose title consists only "
             'of Arabic numerals (e.g. "1", "2.", "10"), while preserving the '
@@ -82,10 +82,10 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  rmbmk input.pdf                    # Overwrite input.pdf, keep a .bak backup
-  rmbmk input.pdf -o output.pdf      # Write result to output.pdf
-  rmbmk *.pdf                        # Process every PDF matched by the shell glob
-  rmbmk **/*.pdf                     # Recurse into subdirectories (enable globstar first, e.g. `shopt -s globstar` in bash)
+  clrbmk input.pdf                    # Overwrite input.pdf, keep a .bak backup
+  clrbmk input.pdf -o output.pdf      # Write result to output.pdf
+  clrbmk *.pdf                        # Process every PDF matched by the shell glob
+  clrbmk **/*.pdf                     # Recurse into subdirectories (enable globstar first, e.g. `shopt -s globstar` in bash)
         """,
     )
     parser.add_argument(

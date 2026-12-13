@@ -78,7 +78,7 @@ dmypy.json
 Thumbs.db
 desktop.ini
 
-# Backup files created by rmbmk
+# Backup files created by clrbmk
 *.pdf.bak
 
 # Prototype / experimental code
