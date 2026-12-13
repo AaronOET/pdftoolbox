@@ -13,6 +13,7 @@ pip install pdfgears
 ## Features
 
 - **clrbmk**: Remove PDF bookmarks (outline entries) whose title consists only of Arabic numerals (e.g. "1", "2.", "10"), while preserving the links/destinations of the remaining bookmarks.
+- **clrtail**: Remove the dot leaders and page numbers after 參考文獻 / 附件一、附件二… / 附錄一… in a PDF's table of contents, keeping the titles.
 
 ## Usage
 
@@ -30,6 +31,12 @@ clrbmk input.pdf -o output.pdf
 
 # Process every PDF matched by the shell glob
 clrbmk *.pdf
+
+# Clear TOC leaders/page numbers after 參考文獻 / 附件… / 附錄… (keeps a .bak backup)
+clrtail input.pdf
+
+# Only look at the TOC pages, and preview the changes first
+clrtail input.pdf --pages 1-12 --dry-run
 ```
 
 ### Python API
@@ -39,9 +46,14 @@ from pdfgears import clrbmk
 
 # Remove numeric-only bookmarks from a PDF
 clrbmk.remove_numeric_bookmarks("input.pdf", output_path="output.pdf")
+
+from pdfgears import clrtail
+
+# Clear TOC leaders/page numbers on pages 1-12; returns the number of lines cleaned
+clrtail.clear_toc_tails("input.pdf", output_path="output.pdf", pages="1-12")
 ```
 
 ## Notes
 
-- `clrbmk` automatically creates a `.bak` backup of the original file whenever it overwrites it in place (i.e. when `-o/--output` is omitted).
+- `clrbmk` and `clrtail` automatically create a `.bak` backup of the original file whenever it overwrites it in place (i.e. when `-o/--output` is omitted).
 - `-o/--output` can only be used with a single `-i` input file.

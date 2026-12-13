@@ -22,6 +22,22 @@ TOOL_DESCRIPTIONS = {
             clrbmk input.pdf -o output.pdf      # Write result to output.pdf
             clrbmk *.pdf                         # Process every PDF matched by the shell glob
     """,
+    'clrtail': """
+        Remove the dot leaders and page numbers ("tails") after 參考文獻,
+        附件一/附件二/… and 附錄一/附錄二/… in a PDF's table of contents.
+
+        The titles are kept; only the text under the leader and page number
+        is removed, so images and vector graphics stay intact. Page numbers
+        extracted as a separate text line on the same row are removed too.
+        If -o/--output is omitted, the input file is overwritten and a .bak
+        backup is kept.
+
+        Examples:
+            clrtail input.pdf                    # Overwrite input.pdf, keep a .bak backup
+            clrtail input.pdf -o output.pdf      # Write result to output.pdf
+            clrtail input.pdf --pages 1-12       # Only look at pages 1-12
+            clrtail *.pdf --dry-run              # List the lines that would be changed
+    """,
 }
 
 
