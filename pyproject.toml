@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdfgears"
-version = "0.3.0"
+version = "0.4.0"
 authors = [
     { name = "aaronchh", email = "aaronhsu219@gmail.com" },
 ]
@@ -15,6 +15,7 @@ requires-python = ">=3.8"
 dependencies = [
     "pypdf>=3.0.0",
     "pymupdf>=1.24",
+    "pikepdf>=8.0",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -33,3 +34,4 @@ pdfgears = "pdfgears.cli:main"
 pdfgears-info = "pdfgears.describe:main"
 clrbmk = "pdfgears.clrbmk:main"
 clrtail = "pdfgears.clrtail:main"
+unboldtoc = "pdfgears.unboldtoc:main"

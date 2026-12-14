@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- `unboldtoc` CLI to remove bold from the entries of the 目錄 / 圖目錄 / 表目錄 pages of a Word-exported PDF, keeping dot leaders and page numbers in place and the page titles bold. Adds a `pikepdf` dependency.
+
 ## [0.3.0] - 2026-12-13
 
 ### Added
@@ -40,7 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `pdfgears-info` / `describe` CLI to inspect PDF files.
 - `pdfgears` umbrella CLI entry point.
 
-[Unreleased]: https://github.com/AaronOET/pdftoolbox/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/AaronOET/pdftoolbox/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/AaronOET/pdftoolbox/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/AaronOET/pdftoolbox/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/AaronOET/pdftoolbox/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/AaronOET/pdftoolbox/compare/v0.1.1...v0.1.2

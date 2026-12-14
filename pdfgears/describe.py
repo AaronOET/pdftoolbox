@@ -38,6 +38,24 @@ TOOL_DESCRIPTIONS = {
             clrtail input.pdf --pages 1-12       # Only look at pages 1-12
             clrtail *.pdf --dry-run              # List the lines that would be changed
     """,
+    'unboldtoc': """
+        Remove bold from the entries of the 目錄 / 圖目錄 / 表目錄 pages of a
+        Word-exported PDF, while the page titles stay bold.
+
+        Bold-font runs (e.g. TimesNewRomanPS-BoldMT) are re-encoded with the
+        matching regular font already embedded in the PDF, with spacing
+        adjusted so dot leaders and page numbers keep their position.
+        Fake-bold Chinese text (stroke render mode) is switched to fill only.
+        Runs at or above --title-size (default 18 pt) are left alone.
+        TOC pages are auto-detected unless --pages is given. If -o/--output
+        is omitted, the input file is overwritten and a .bak backup is kept.
+
+        Examples:
+            unboldtoc input.pdf                    # Overwrite input.pdf, keep a .bak backup
+            unboldtoc input.pdf -o output.pdf      # Write result to output.pdf
+            unboldtoc input.pdf --pages 13-18      # Process pages 13-18 instead of auto-detecting
+            unboldtoc input.pdf --numbers-only     # Only un-bold 圖/表 and their numbers
+    """,
 }
 
 
