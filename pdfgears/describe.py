@@ -23,8 +23,9 @@ TOOL_DESCRIPTIONS = {
             clrbmk *.pdf                         # Process every PDF matched by the shell glob
     """,
     'clrtail': """
-        Remove the dot leaders and page numbers ("tails") after 參考文獻,
+        Remove the dot leaders and page numbers ("tails") after
         附件一/附件二/… and 附錄一/附錄二/… in a PDF's table of contents.
+        Other lines, such as 參考文獻, keep their leader and page number.
 
         The titles are kept; only the text under the leader and page number
         is removed, so images and vector graphics stay intact. Page numbers

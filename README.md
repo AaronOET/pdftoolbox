@@ -13,7 +13,7 @@ pip install pdfgears
 ## Features
 
 - **clrbmk**: Remove PDF bookmarks (outline entries) whose title consists only of Arabic numerals (e.g. "1", "2.", "10"), while preserving the links/destinations of the remaining bookmarks.
-- **clrtail**: Remove the dot leaders and page numbers after 參考文獻 / 附件一、附件二… / 附錄一… in a PDF's table of contents, keeping the titles.
+- **clrtail**: Remove the dot leaders and page numbers after 附件一、附件二… / 附錄一… in a PDF's table of contents, keeping the titles (參考文獻 keeps its leader and page number).
 - **unboldtoc**: Remove bold from the entries of the 目錄 / 圖目錄 / 表目錄 pages of a Word-exported PDF, keeping dot leaders and page numbers in place and the page titles bold.
 
 ## Usage
@@ -33,7 +33,7 @@ clrbmk input.pdf -o output.pdf
 # Process every PDF matched by the shell glob
 clrbmk *.pdf
 
-# Clear TOC leaders/page numbers after 參考文獻 / 附件… / 附錄… (keeps a .bak backup)
+# Clear TOC leaders/page numbers after 附件… / 附錄… (keeps a .bak backup)
 clrtail input.pdf
 
 # Only look at the TOC pages, and preview the changes first

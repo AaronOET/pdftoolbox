@@ -3,7 +3,8 @@
 clrtail - Remove the dot leaders and page numbers ("tails") from selected
 table-of-contents lines in a PDF, keeping the titles.
 
-Targeted lines start with 參考文獻, 附件一/附件二/…, or 附錄一/附錄二/….
+Targeted lines start with 附件一/附件二/… or 附錄一/附錄二/…. Other lines,
+such as 參考文獻, keep their dot leader and page number.
 """
 
 import argparse
@@ -15,7 +16,7 @@ from pathlib import Path
 import pymupdf
 
 # Lines whose leader/page number should be removed
-TITLE_RE = re.compile(r"^\s*(參考文獻|附件\s*[一二三四五六七八九十百]+|附錄\s*[一二三四五六七八九十百]+)")
+TITLE_RE = re.compile(r"^\s*(附件\s*[一二三四五六七八九十百]+|附錄\s*[一二三四五六七八九十百]+)")
 # A dot leader (3+ dots); the page number may be on the same or a separate text line
 LEADER_RE = re.compile(r"[.．…·‧•⋯]{3,}")
 # A text line containing only (dots and) a page number such as 45, 附1-2, 結-6
@@ -99,7 +100,7 @@ def find_toc_tails(page):
 
 def clear_toc_tails(input_path, output_path=None, pages=None, dry_run=False, pad=0.5):
     """
-    Remove dot leaders and page numbers after 參考文獻 / 附件… / 附錄… TOC lines.
+    Remove dot leaders and page numbers after 附件… / 附錄… TOC lines.
 
     Only text under the cleared areas is removed; images and vector graphics
     are kept.
@@ -158,7 +159,7 @@ def clear_toc_tails(input_path, output_path=None, pages=None, dry_run=False, pad
 def main():
     parser = argparse.ArgumentParser(
         prog="clrtail",
-        description="Remove dot leaders and page numbers after 參考文獻 / 附件… / 附錄… in a PDF's table of contents",
+        description="Remove dot leaders and page numbers after 附件… / 附錄… in a PDF's table of contents",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
